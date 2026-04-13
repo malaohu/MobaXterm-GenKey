@@ -1,33 +1,51 @@
-# MobaXterm-GenKey
-你懂的！！
 
-## 演示地址
-http://149.129.94.166:5000/
+# 说明
+
+生成mobaxterm激活文件，支持配置授权用户名，授权发行版本号，授权用户数量。  
+核心内容来自：https://github.com/flygon2018/MobaXterm-keygen  
+详细介绍文章：https://51.ruyo.net/17008.html
+
+
+# 相关软件下载
+
+`https://mobaxterm.mobatek.net/`
+
+
 
 
 ## 本地启动
-需要安装Python3!!!
+需python3环境
 ```
 pip install --no-cache-dir -r requirements.txt
 python app.py
 ```
 
-## Docker
+
+# 容器启动
+## 构建容器镜像
+
+```bash
+docker build -t mobaxterm-genkey:dev1 .
 ```
-docker pull malaohu/mobaxterm-genkey
-docker run -d -p 5000:5000 malaohu/mobaxterm-genkey
+
+
+
+## Docker运行软件
+
 ```
+docker run -d \
+--name mobaxterm-genkey \
+-p 5000:5000 \
+mobaxterm-genkey:dev1
+```
+
 
 
 ## 使用方法
-访问：IP:5000
 
-![image](https://img14.360buyimg.com/ddimg/jfs/t1/327451/37/1655/17390/68940230F93909c3f/80f2e5a285489ac1.jpg)
-
-### 激活方式
-直接放到软件目录即可！
+浏览器访问：IP:5000 ，填写所有信息，获取认证文件。
 
 
 
-核心内容来自：https://github.com/flygon2018/MobaXterm-keygen
-详细介绍文章：https://51.ruyo.net/17008.html
+# 激活方式
+将生成的认证文件放到mobaxterm软件根目录，运行软件。
